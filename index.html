@@ -1,267 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style>
-    /* --- 3x3 Grid System Styles --- */
-    body {
-        background-color: #050505;
-        color: white;
-        font-family: 'Montserrat', sans-serif;
-    }
-
-    .grid-section-title {
-        text-align: center;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 2.5rem;
-        color: #D4AF37; /* Gold */
-        margin: 50px 0 30px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-    }
-
-    .project-grid-container {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr); /* 3 Columns */
-        gap: 25px;
-        max-width: 1280px;
-        margin: 0 auto 60px;
-        padding: 0 20px;
-    }
-
-    .project-card {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 4 / 3; /* Matches 400x300px dimensions */
-        background-color: #0a0f1c;
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        cursor: pointer;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-    }
-
-    /* Card Image Area */
-    .card-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s ease;
-        opacity: 0.9;
-    }
-
-    /* Hover Effects: Lift + Gold Glow */
-    .project-card:hover {
-        transform: translateY(-10px) scale(1.02);
-        border: 1px solid #D4AF37;
-        box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
-    }
-
-    .project-card:hover .card-image {
-        transform: scale(1.1);
-        opacity: 0.5; /* Darken image to show text */
-    }
-
-    /* Overlay Content */
-    .card-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-        padding: 20px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-
-    .project-card:hover .card-overlay {
-        opacity: 1;
-    }
-
-    /* Play Button */
-    .play-icon {
-        font-size: 2rem;
-        color: #D4AF37;
-        margin-bottom: 15px;
-        background: rgba(0,0,0,0.6);
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #D4AF37;
-        transform: scale(0.8);
-        transition: transform 0.3s;
-    }
-
-    .project-card:hover .play-icon {
-        transform: scale(1.1);
-    }
-
-    /* Typography & Buttons */
-    .card-title {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700;
-        font-size: 1.1rem;
-        color: #fff;
-        text-align: center;
-        margin-bottom: 15px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    .view-btn {
-        font-size: 0.8rem;
-        color: #D4AF37;
-        text-decoration: none;
-        border: 1px solid #D4AF37;
-        padding: 8px 20px;
-        border-radius: 30px;
-        text-transform: uppercase;
-        font-weight: 600;
-        transition: all 0.3s;
-    }
-
-    .view-btn:hover {
-        background-color: #D4AF37;
-        color: #000;
-    }
-
-    /* Watermark */
-    .watermark {
-        position: absolute;
-        bottom: 8px;
-        right: 10px;
-        font-size: 0.6rem;
-        color: rgba(255,255,255,0.4);
-        font-family: 'Montserrat', sans-serif;
-        pointer-events: none;
-        text-shadow: 1px 1px 2px black;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 992px) {
-        .project-grid-container { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-        .project-grid-container { grid-template-columns: 1fr; }
-    }
-</style>
-<!-- FontAwesome for Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Shamir | Master of Logos & Animation</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
 </head>
 <body>
 
-    <h2 class="grid-section-title">Recent Masterpieces</h2>
+    <!-- Canvas for Particles -->
+    <canvas id="canvas-container"></canvas>
 
-    <div class="project-grid-container">
-
-        <!-- CARD 1: Luxury Restaurant -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&h=300&q=80" alt="Luxury Restaurant Logo" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-play"></i></div>
-                <h3 class="card-title">Luxury Restaurant Logo</h3>
-                <a href="#" class="view-btn">View Details →</a>
-            </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-logo">M. SHAMIR</div>
+        <div class="hero-tagline">
+            <span>MASTER OF LOGOS, ANIMATIONS & BRANDING</span>
+            <i>Premium. Cinematic. Elite.</i>
         </div>
+        <a href="#projects" class="cta-btn">Explore Masterpieces</a>
+    </header>
 
-        <!-- CARD 2: Tech Startup -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&h=300&q=80" alt="Tech Startup Animation" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-play"></i></div>
-                <h3 class="card-title">Tech Startup Animation</h3>
-                <a href="#" class="view-btn">View Details →</a>
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2 class="section-title">Expertise</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-circle"><i class="fas fa-crown"></i></div>
+                <h3>Logo Design</h3>
+                <div class="skill-bar-container"><div class="skill-bar-fill" data-width="95%"></div></div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
-        </div>
-
-        <!-- CARD 3: Corporate Business Cards -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=400&h=300&q=80" alt="Corporate Business Cards" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">Corporate Business Cards</h3>
-                <a href="#" class="view-btn">View Details →</a>
+            <div class="skill-item">
+                <div class="skill-circle"><i class="fas fa-film"></i></div>
+                <h3>Animation</h3>
+                <div class="skill-bar-container"><div class="skill-bar-fill" data-width="90%"></div></div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
-        </div>
-
-        <!-- CARD 4: Cafe Menu -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=400&h=300&q=80" alt="Cafe Menu Design" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">Cafe Menu Design</h3>
-                <a href="#" class="view-btn">View Details →</a>
+            <div class="skill-item">
+                <div class="skill-circle"><i class="fas fa-layer-group"></i></div>
+                <h3>Branding</h3>
+                <div class="skill-bar-container"><div class="skill-bar-fill" data-width="98%"></div></div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
-        </div>
-
-        <!-- CARD 5: E-commerce Branding -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=400&h=300&q=80" alt="E-commerce Branding" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">E-commerce Branding</h3>
-                <a href="#" class="view-btn">View Details →</a>
+            <div class="skill-item">
+                <div class="skill-circle"><i class="fas fa-id-card"></i></div>
+                <h3>B. Cards</h3>
+                <div class="skill-bar-container"><div class="skill-bar-fill" data-width="92%"></div></div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
-        </div>
-
-        <!-- CARD 6: Social Media Kit -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=400&h=300&q=80" alt="Social Media Kit" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">Social Media Kit</h3>
-                <a href="#" class="view-btn">View Details →</a>
+            <div class="skill-item">
+                <div class="skill-circle"><i class="fas fa-utensils"></i></div>
+                <h3>Menus</h3>
+                <div class="skill-bar-container"><div class="skill-bar-fill" data-width="96%"></div></div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
-        </div>
-
-        <!-- CARD 7: Wedding Invitation -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=400&h=300&q=80" alt="Wedding Invitation" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">Wedding Invitation</h3>
-                <a href="#" class="view-btn">View Details →</a>
+            <div class="skill-item">
+                <div class="skill-circle"><i class="fas fa-mobile-alt"></i></div>
+                <h3>UI/UX</h3>
+                <div class="skill-bar-container"><div class="skill-bar-fill" data-width="88%"></div></div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
         </div>
+    </section>
 
-        <!-- CARD 8: Product Packaging -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=400&h=300&q=80" alt="Product Packaging" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">Product Packaging</h3>
-                <a href="#" class="view-btn">View Details →</a>
+    <!-- PROJECTS (FLIP CARDS) -->
+    <section id="projects">
+        <h2 class="section-title">Recent Works</h2>
+        <div class="masonry-grid">
+            <!-- 8 Cards -->
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (2).jpg" alt="Logo 1"></div>
+                    <div class="card-back"><h3>Luxe Logo</h3><p>Sketch to 3D emboss reveal.</p><a href="#" class="view-btn">View</a></div>
+                </div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
-        </div>
-
-        <!-- CARD 9: Event Poster -->
-        <div class="project-card">
-            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=400&h=300&q=80" alt="Event Poster Series" class="card-image">
-            <div class="card-overlay">
-                <div class="play-icon"><i class="fas fa-eye"></i></div>
-                <h3 class="card-title">Event Poster Series</h3>
-                <a href="#" class="view-btn">View Details →</a>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download.png" alt="Animation 1"></div>
+                    <div class="card-back"><h3>Kinetic Type</h3><p>Particle explode transition.</p><a href="#" class="view-btn">View</a></div>
+                </div>
             </div>
-            <div class="watermark">mshamirs002@gmail.com</div>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (3).jpg" alt="Branding"></div>
+                    <div class="card-back"><h3>Brand Kit</h3><p>Colors, type & patterns.</p><a href="#" class="view-btn">View</a></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (4).jfif" alt="Business Cards"></div>
+                    <div class="card-back"><h3>Premium Cards</h3><p>Foil-stamped & die-cut.</p><a href="#" class="view-btn">View</a></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (5).jpg" alt="Menu"></div>
+                    <div class="card-back"><h3>Restaurant Menu</h3><p>Food photography layout.</p><a href="#" class="view-btn">View</a></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (6).jpg" alt="UI/UX"></div>
+                    <div class="card-back"><h3>App Interface</h3><p>Interactive hover states.</p><a href="#" class="view-btn">View</a></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (7).jpg" alt="Logo 2"></div>
+                    <div class="card-back"><h3>Corporate ID</h3><p>Vector evolution.</p><a href="#" class="view-btn">View</a></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front"><img src="./download (8).jpg" alt="Event"></div>
+                    <div class="card-back"><h3>Event Series</h3><p>Vibrant flyer collection.</p><a href="#" class="view-btn">View</a></div>
+                </div>
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">My Journey</h2>
+        <div class="timeline">
+            <div class="container left">
+                <div class="content"><h3>Karachi Beginnings</h3><p>Started design journey in the heart of Pakistan.</p></div>
+            </div>
+            <div class="container right">
+                <div class="content"><h3>Top Rated</h3><p>Achieved Top Rated status on Upwork.</p></div>
+            </div>
+            <div class="container left">
+                <div class="content"><h3>Global Reach</h3><p>100+ Satisfied clients worldwide.</p></div>
+            </div>
+        </div>
+    </section>
 
+    <!-- FOOTER -->
+    <footer class="sticky-footer" id="contact-footer">
+        <div class="footer-contact">
+            <span><i class="fas fa-envelope"></i> mshamirs002@gmail.com</span>
+            <span style="margin-left: 20px;"><i class="fas fa-phone"></i> +92 311 282 0415</span>
+        </div>
+        <a href="mailto:mshamirs002@gmail.com" class="cta-btn" style="padding: 10px 20px; margin: 0; font-size: 0.8rem; animation: none;">HIRE ME</a>
+    </footer>
+
+    <script src="./script.js"></script>
 </body>
 </html>
